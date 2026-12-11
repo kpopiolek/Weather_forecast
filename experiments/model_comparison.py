@@ -3,7 +3,6 @@ import numpy as np
 import sklearn.metrics as skm
 import sqlite3
 import time
-from config import DAILIES, DB_NAME
 
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -22,6 +21,8 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT_DIR))
 os.chdir(ROOT_DIR)
+
+from config import DAILIES, DB_NAME
 
 with sqlite3.connect(DB_NAME) as conn:
     query = "SELECT * FROM historical_weather WHERE city = 'Krakow' ORDER BY time ASC" 
